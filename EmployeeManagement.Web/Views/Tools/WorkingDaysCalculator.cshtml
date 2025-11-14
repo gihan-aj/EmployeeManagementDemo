@@ -1,0 +1,56 @@
+﻿@model EmployeeManagement.Web.ViewModels.WorkingDaysCalculatorViewModel
+
+@{
+    ViewBag.Title = "Working Days Calculator";
+}
+
+<h2>Working Days Calculator</h2>
+<hr />
+
+@Html.ValidationSummary(false, "", new { @class = "text-danger"})
+
+@using (Html.BeginForm("WorkingDaysCalculator", "Tools", FormMethod.Post, new { @class = "form-horizontal" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group row mb-3">
+        @Html.LabelFor(m => m.StartDate, new { @class = "col-md-2 col-form-label" })
+        <div class="col-md-10">
+            @Html.EditorFor(m => m.StartDate, new { htmlAttributes = new { @class = "form-control" } })
+        </div>
+    </div>
+
+    <div class="form-group row mb-3">
+        @Html.LabelFor(m => m.EndDate, new { @class = "col-md-2 col-form-label" })
+        <div class="col-md-10">
+            @Html.EditorFor(m => m.EndDate, new { htmlAttributes = new { @class = "form-control" } })
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-10 offset-md-2">
+            <input type="submit" value="Calculate" class="btn btn-primary" />
+        </div>
+    </div>
+}
+
+@if (Model.Result != null)
+{
+    <hr />
+    <div class="row">
+        <div class="col-md-12">
+            @if (Model.Result.IsSuccess)
+            {
+                <div class="alert alert-success">
+                    <h3>Total Working Days: @Model.Result.WorkingDays</h3>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-danger">
+                    <strong>Error:</strong> @Model.Result.ErrorMessage
+                </div>
+            }
+        </div>
+    </div>
+}

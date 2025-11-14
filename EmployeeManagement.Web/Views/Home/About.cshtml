@@ -1,0 +1,30 @@
+﻿@{
+    ViewBag.Title = "About";
+}
+<main aria-labelledby="title">
+    <h2 id="title">@ViewBag.Title.</h2>
+
+    <p>This application was built as a pre-interview assignment.</p>
+
+    <h3>Architecture</h3>
+    <dl>
+        <dt>EmployeeManager.Web (UI Layer)</dt>
+        <dd>An ASP.NET MVC 5 project. Handles all views, controllers, and view models.</dd>
+
+        <dt>EmployeeManager.Services (Business Logic Layer)</dt>
+        <dd>A class library containing all business logic, caching (for holidays and employees list), and validation logic.</dd>
+
+        <dt>EmployeeManager.Data (Data Access Layer)</dt>
+        <dd>A class library using the Repository Pattern to wrap Entity Framework. All database operations happen here.</dd>
+    </dl>
+
+    <h3>Requirements Fulfilled</h3>
+    <ul>
+        <li>C#, MVC 5, and Entity Framework (Database First)</li>
+        <li>Service & Repository Layers</li>
+        <li>Caching (5-minute cache for Employees, Long-cache for Holidays)</li>
+        <li>Delegates (used in the caching provider)</li>
+        <li>Bootstrap & JQuery (default MVC templates)</li>
+        <li>Server-side validation using Data Annotations</li>
+    </ul>
+</main>
